@@ -21,3 +21,13 @@ Choose the element that matches the target before attacking. Correct hits award 
 
 ## Project
 The game is intentionally dependency-free and contained in a single HTML file for easy sharing and hosting. See `docs/` for controls, mechanics, design notes, and the manual test checklist.
+
+---
+
+# 2D Game Collection
+
+This repository also contains **Diplomatic Choices**, a two-level strategy game about negotiating resource exchanges between Verdant, Forge, and Tide.
+
+- Open [`diplomatic-choices/index.html`](diplomatic-choices/index.html) directly in a modern browser.
+- No installation, build step, external assets, or server are required.
+- See [`diplomatic-choices/README.md`](diplomatic-choices/README.md) for gameplay details and [`diplomatic-choices/docs/TEST_PLAN.md`](diplomatic-choices/docs/TEST_PLAN.md) for a manual test checklist.
