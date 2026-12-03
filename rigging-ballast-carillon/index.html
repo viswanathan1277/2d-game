@@ -89,6 +89,7 @@ function strike(){
   lane.sequence=[];say('DISSONANCE! The chord does not match '+lane.label+'. The three-note phrase has reset; try again.');
  }else say('Bell '+notes[note]+' rings out. '+(3-lane.sequence.length)+' note'+(3-lane.sequence.length===1?'':'s')+' remain in this chord.');
  checkCollisions();updateHud();
+ if(game.done)return;
  if(game.lanes.every(l=>l.open))finish(true);
 }
 function finish(win){game.done=true;paused=true;cancelAnimationFrame(raf);$('dialogTitle').textContent=win?'ACOUSTIC GATES OPEN':'THE BALLAST WINS';$('dialogText').textContent=win?(game.level===1?'The training gate opens. You have learned to tune the rigging carillon. The split-deck challenge awaits.':'Both acoustic gates resonate in harmony. The galleon is yours to escape.'):'Cannon ballast has overwhelmed the deck. Restart and plan your route between the bells.';$('start').textContent=win&&game.level===1?'ENTER LEVEL 2':'PLAY AGAIN';$('overlay').classList.remove('hidden');}
