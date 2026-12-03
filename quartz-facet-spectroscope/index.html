@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101525">
+  <meta name="description" content="A crystalline cavern adventure. Split light, match elemental locks, and escape the geode.">
+  <title>Prismbound: The Geode Hollows</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="../game-hub.html"><span class="brand-mark">✧</span> PRISMBOUND</a>
+      <div class="top-meta"><span class="live-dot"></span> FIELD EXPEDITION 07</div>
+    </header>
+    <section class="intro-row">
+      <div>
+        <p class="eyebrow">A LIGHT-DISPERSION ADVENTURE</p>
+        <h1>The Geode <em>Hollows</em></h1>
+        <p class="lede">Bend the spectrum. Read the hidden lines. Wake the ancient locks.</p>
+      </div>
+      <div class="chapter-stamp"><span>CHAPTER</span><strong>01—02</strong><small>THE PRISM TRIALS</small></div>
+    </section>
+    <section class="game-layout" aria-label="Game and controls">
+      <div class="stage-wrap">
+        <div class="stage-head"><span id="levelLabel">LEVEL 01 · FIRST REFRACTION</span><span id="phaseLabel">BARRIER: RED</span></div>
+        <canvas id="game" width="960" height="600" aria-label="Prismbound game arena"></canvas>
+        <div class="stage-foot">
+          <span id="statusText" role="status" aria-live="polite">Tune both quartz facets, then release the beam.</span>
+          <span id="timerText">02:00</span>
+        </div>
+        <div class="overlay" id="overlay">
+          <div class="overlay-card">
+            <p class="eyebrow" id="overlayEyebrow">EXPEDITION BRIEFING</p>
+            <h2 id="overlayTitle">The light remembers.</h2>
+            <p id="overlayCopy">A sealed geode lies beyond the barrier. Rotate the two quartz facets until the absorption line meets the lock. Time your beam to the barrier's color.</p>
+            <button id="startButton" class="primary-btn">ENTER THE HOLLOW <span>→</span></button>
+          </div>
+        </div>
+      </div>
+      <aside class="control-panel">
+        <div class="panel-block objective">
+          <p class="panel-kicker">YOUR OBJECTIVE</p>
+          <h2>Restore the<br>prism seal.</h2>
+          <p>Match the lock's absorption line with your dispersed beam while its barrier is in phase.</p>
+          <div class="progress-track"><span id="progressBar"></span></div>
+          <div class="progress-caption"><span>LOCKS OPENED</span><strong id="progressText">0 / 3</strong></div>
+        </div>
+        <div class="panel-block spectrum">
+          <p class="panel-kicker">ACTIVE SPECTRUM</p>
+          <div class="spectrum-row">
+            <button class="spectrum-btn red selected" data-band="red" aria-label="Select red band">R</button>
+            <button class="spectrum-btn amber" data-band="amber" aria-label="Select amber band">A</button>
+            <button class="spectrum-btn cyan" data-band="cyan" aria-label="Select cyan band">C</button>
+          </div>
+          <p class="microcopy">Choose a band with 1, 2, or 3.</p>
+        </div>
+        <div class="panel-block facets">
+          <div class="panel-title"><p class="panel-kicker">QUARTZ-FACET ARRAY</p><span class="tiny-tag">2 NODES</span></div>
+          <div class="facet-readout"><span>FACET A</span><strong id="facetAReadout">0°</strong></div>
+          <div class="facet-meter"><span id="facetAMeter"></span></div>
+          <div class="facet-readout"><span>FACET B</span><strong id="facetBReadout">0°</strong></div>
+          <div class="facet-meter"><span id="facetBMeter"></span></div>
+          <div class="selected-node" id="selectedNode">EDITING FACET A</div>
+          <p class="microcopy">Click a node in the cavern or press Q to switch. A / D rotates the selected facet.</p>
+        </div>
+        <div class="panel-block controls">
+          <p class="panel-kicker">FIELD CONTROLS</p>
+          <div class="key-grid"><kbd>W A S D</kbd><span>Move explorer</span><kbd>Q</kbd><span>Switch facet</span><kbd>A / D</kbd><span>Rotate facet</span><kbd>1 2 3</kbd><span>Set spectrum</span><kbd>SPACE</kbd><span>Release beam</span><kbd>ESC</kbd><span>Pause expedition</span></div>
+        </div>
+        <button id="restartButton" class="restart-btn">↻ RESTART EXPEDITION</button>
+      </aside>
+    </section>
+    <footer><span>PRISMBound FIELD NOTES · GEODE HOLLOW SECTOR</span><span>NO TWO CRYSTALS REFRACT THE SAME</span></footer>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
