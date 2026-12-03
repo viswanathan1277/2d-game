@@ -20,7 +20,7 @@ canvas{width:100%;display:block;aspect-ratio:16/9;background:#102832;border:1px 
 .help{margin-top:9px;color:#a5bcb5;font-size:10px;line-height:1.65}
 .overlay{position:fixed;inset:0;background:#061117e8;display:grid;place-items:center;padding:18px}.dialog{width:min(100%,540px);padding:24px;background:#19313a;border:1px solid var(--gold);box-shadow:0 0 40px #f1c87922;text-align:center}.dialog h2{color:var(--gold)}.dialog p{color:#c9d9d1;line-height:1.7}.hidden{display:none}
 @media(max-width:720px){.hud{grid-template-columns:repeat(3,1fr)}.stat b{font-size:14px}.bellbar button{flex:1 1 40%}}
-</style>
+.touchpad{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,42px);gap:5px;justify-content:center;margin-top:10px}.touchpad button{padding:4px;font-size:16px;touch-action:manipulation}.touchpad button[data-dir="up"]{grid-column:2}.touchpad button[data-dir="left"]{grid-column:1;grid-row:2}.touchpad button[data-dir="down"]{grid-column:2;grid-row:2}.touchpad button[data-dir="right"]{grid-column:3;grid-row:2}@media(min-width:721px){.touchpad{display:none}}</style>
 </head>
 <body>
 <main>
@@ -35,6 +35,7 @@ canvas{width:100%;display:block;aspect-ratio:16/9;background:#102832;border:1px 
 </section>
 <canvas id="deck" width="900" height="506" role="img" aria-label="Sunken galleon puzzle deck with tuned bells, acoustic gates, the player, and shifting cannon ballast"></canvas>
 <div class="row" style="margin-top:9px"><div class="muted" id="objective">LEVEL 1: Tune the training carillon.</div><div class="muted" id="chordHint">CHORD: C · E · G</div></div>
+<div class="touchpad" aria-label="Touch movement controls"><button data-dir="up" aria-label="Move up">↑</button><button data-dir="left" aria-label="Move left">←</button><button data-dir="down" aria-label="Move down">↓</button><button data-dir="right" aria-label="Move right">→</button></div>
 <div class="bellbar" aria-label="Bell selection">
 <button data-bell="0">1 · C / LOW</button><button data-bell="1">2 · E / MID</button><button data-bell="2">3 · G / HIGH</button><button data-bell="3">4 · B / BRIGHT</button><button id="strike">STRIKE SELECTED · E</button>
 </div>
@@ -130,6 +131,7 @@ document.addEventListener('keydown',e=>{
 });
 canvas.addEventListener('click',e=>{const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;let found=null,dist=Infinity;const lane=laneForY(y);for(let i=0;i<4;i++){const d=Math.hypot(x-bellX[i],y-lane.y);if(d<35&&d<dist){found=i;dist=d;}}if(found!==null){selectBell(found);if(Math.hypot(game.player.x-bellX[found],game.player.y-lane.y)<76)strike();else say('Bell '+notes[found]+' selected. Walk closer before striking.');}});
 document.querySelectorAll('[data-bell]').forEach(b=>b.addEventListener('click',()=>selectBell(Number(b.dataset.bell))));
+document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>{const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};move(...dirs[b.dataset.dir]);}));
 $('strike').addEventListener('click',strike);$('pause').addEventListener('click',pause);
 $('restart').addEventListener('click',()=>{paused=true;cancelAnimationFrame(raf);$('dialogTitle').textContent='RESTART THE DESCENT?';$('dialogText').textContent='Reset the current puzzle, restore hull integrity, and begin again?';$('start').textContent='RESTART';$('overlay').classList.remove('hidden');});
 $('start').addEventListener('click',()=>{const label=$('start').textContent;if(label==='RESUME'){pause();return;}if(label==='ENTER LEVEL 2'){start(2);return;}start(1);});
