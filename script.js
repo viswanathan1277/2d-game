@@ -193,3 +193,7 @@ function updateHazards(delta) {
   }
   for (const hazard of game.hazards) hazard.pulse += delta * 3;
 }
+function updateProjectiles(delta) {
+  for (const shot of game.projectiles) { shot.x += shot.vx * delta; shot.y += shot.vy * delta; shot.life -= delta; }
+  game.projectiles = game.projectiles.filter(shot => shot.life > 0 && shot.x > -20 && shot.x < WIDTH + 20 && shot.y > -20 && shot.y < HEIGHT + 20);
+}
