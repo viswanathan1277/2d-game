@@ -237,3 +237,11 @@ function updateHazards(delta) {
   }
   for (const hazard of game.hazards) hazard.pulse += delta * 3;
 }
+function updateHUD() {
+  ui.level.textContent = String(game.level).padStart(2, "0");
+  ui.score.textContent = String(game.score).padStart(4, "0");
+  ui.time.textContent = String(Math.ceil(game.time)).padStart(2, "0");
+  ui.health.textContent = game.health + "%"; ui.healthBar.style.width = game.health + "%";
+  ui.healthBar.style.background = game.health < 35 ? "linear-gradient(90deg,#ff625b,#ff9a65)" : "linear-gradient(90deg,#71d99a,#b7ed7a)";
+  ui.banner.textContent = game.level === 1 ? "LEVEL 1 · ELEMENT TRAINING" : "LEVEL 2 · HAZARD SURVIVAL";
+}
