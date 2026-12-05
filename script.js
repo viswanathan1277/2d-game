@@ -161,3 +161,15 @@ function updateEnemies(delta) {
     enemy.phase += delta * 3;
   }
 }
+function resolveCombat() {
+  for (const shot of game.projectiles) for (const enemy of game.enemies) {
+    if (enemy.removed || distance(shot, enemy) > shot.radius + enemy.radius) continue;
+    enemy.removed = true; shot.life = 0;
+    const bonus = shot.element === enemy.element;
+    game.score += bonus ? 150 : 100; game.defeated++;
+    burst(enemy.x, enemy.y, COLORS[enemy.element], bonus ? 20 : 13);
+    if (bonus) showToast("ELEMENT MATCH! BONUS POINTS");
+    break;
+  }
+  game.enemies = game.enemies.filter(enemy => !enemy.removed);
+}
