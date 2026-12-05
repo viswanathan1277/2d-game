@@ -91,3 +91,17 @@ function drawPlayer() {
   ctx.fillRect(7, -3, 10, 6);
   ctx.restore();
 }
+function drawEnemies() {
+  for (const enemy of game.enemies) {
+    ctx.save();
+    ctx.shadowBlur = 16;
+    ctx.shadowColor = COLORS[enemy.element];
+    ctx.fillStyle = COLORS[enemy.element];
+    ctx.beginPath(); ctx.arc(enemy.x, enemy.y, enemy.radius, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = "#071321";
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(enemy.x, enemy.y, enemy.radius * .48, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+}
