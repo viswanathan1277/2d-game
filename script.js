@@ -217,3 +217,14 @@ function resolveCombat() {
   }
   game.enemies = game.enemies.filter(enemy => !enemy.removed);
 }
+function checkPlayerHits() {
+  if (player.invulnerable > 0) return;
+  for (const enemy of game.enemies) if (distance(player, enemy) < player.radius + enemy.radius) {
+    game.health = Math.max(0, game.health - 12); player.invulnerable = 1;
+    burst(player.x, player.y, "#ff6b62", 10); break;
+  }
+  if (game.level === 2) for (const hazard of game.hazards) if (distance(player, hazard) < player.radius + hazard.radius * .65) {
+    game.health = Math.max(0, game.health - 18); player.invulnerable = 1.2;
+    burst(player.x, player.y, "#ffb84d", 14); break;
+  }
+}
