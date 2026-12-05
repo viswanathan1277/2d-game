@@ -111,3 +111,12 @@ function drawProjectiles() {
     ctx.beginPath(); ctx.arc(shot.x, shot.y, shot.radius, 0, Math.PI * 2); ctx.fill(); ctx.restore();
   }
 }
+
+function drawBackground() {
+  const gradient = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
+  gradient.addColorStop(0, "#14253a"); gradient.addColorStop(1, "#0b1727");
+  ctx.fillStyle = gradient; ctx.fillRect(0, 0, WIDTH, HEIGHT);
+  ctx.strokeStyle = "rgba(129,166,204,.09)";
+  for (let x = 0; x < WIDTH; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, HEIGHT); ctx.stroke(); }
+  for (let y = 0; y < HEIGHT; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(WIDTH, y); ctx.stroke(); }
+}
