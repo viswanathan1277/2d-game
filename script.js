@@ -316,3 +316,23 @@ function bindControls() {
   ui.attack.addEventListener("click", attack); ui.start.addEventListener("click", handleStart);
   ui.restart.addEventListener("click", () => { game.running = false; game.finished = false; beginGame(); });
 }
+function addTouchControls() {
+  let pointer = null;
+  canvas.addEventListener("pointerdown", event => {
+    if (!game.running) return;
+    pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener("pointermove", event => {
+    if (!pointer || pointer.id !== event.pointerId) return;
+    const dx = event.clientX - pointer.x, dy = event.clientY - pointer.y;
+    if (Math.hypot(dx, dy) > 12) {
+      ["w","a","s","d"].forEach(key => keys.delete(key));
+      if (Math.abs(dx) > Math.abs(dy)) keys.add(dx > 0 ? "d" : "a");
+      else keys.add(dy > 0 ? "s" : "w");
+      pointer.x = event.clientX; pointer.y = event.clientY;
+    }
+  });
+  const release = () => { pointer = null; ["w","a","s","d"].forEach(key => keys.delete(key)); };
+  canvas.addEventListener("pointerup", release); canvas.addEventListener("pointercancel", release);
+}
