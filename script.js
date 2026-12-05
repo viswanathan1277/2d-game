@@ -245,3 +245,8 @@ function updateHUD() {
   ui.healthBar.style.background = game.health < 35 ? "linear-gradient(90deg,#ff625b,#ff9a65)" : "linear-gradient(90deg,#71d99a,#b7ed7a)";
   ui.banner.textContent = game.level === 1 ? "LEVEL 1 · ELEMENT TRAINING" : "LEVEL 2 · HAZARD SURVIVAL";
 }
+function showToast(message) {
+  ui.toast.textContent = message; ui.toast.classList.add("show");
+  clearTimeout(showToast.timeout);
+  showToast.timeout = setTimeout(() => ui.toast.classList.remove("show"), 1100);
+}
