@@ -267,3 +267,23 @@ function finishGame(won) {
   if (won) showOverlay("Arena conquered!", "You mastered all three elements and cleared both levels. Final score: " + game.score, "VICTORY", "PLAY AGAIN");
   else showOverlay("The arena got you", "Your energy ran out or time expired. Score: " + game.score + ". Try a different element strategy.", "TRY AGAIN", "RESTART");
 }
+function update(delta) {
+  if (!game.running) return;
+  game.time -= delta; game.attackCooldown = Math.max(0, game.attackCooldown - delta); game.spawnClock += delta;
+  if (game.spawnClock > (game.level === 1 ? 1.5 : 1.05)) { spawnEnemy(); game.spawnClock = 0; }
+  updatePlayer(delta); updateProjectiles(delta); updateEnemies(delta); updateHazards(delta);
+  resolveCombat(); checkPlayerHits();
+  for (const particle of game.particles) {
+    particle.x += particle.vx * delta; particle.y += particle.vy * delta;
+    particle.life -= delta; particle.vx *= .97; particle.vy *= .97;
+  }
+  game.particles = game.particles.filter(particle => particle.life > 0);
+  if (game.defeated >= LEVEL_GOALS[game.level - 1]) {
+    if (game.level === 1) {
+      game.running = false;
+      showOverlay("Level 1 complete!", "Great work. Level 2 adds pulsing hazard zones. Keep moving and adapt your element.", "NEXT CHALLENGE", "ENTER LEVEL 2");
+    } else finishGame(true);
+  }
+  if (game.health <= 0 || game.time <= 0) finishGame(false);
+  updateHUD();
+}
