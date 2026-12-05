@@ -105,3 +105,9 @@ function drawEnemies() {
     ctx.restore();
   }
 }
+function drawProjectiles() {
+  for (const shot of game.projectiles) {
+    ctx.save(); ctx.shadowBlur = 18; ctx.shadowColor = COLORS[shot.element]; ctx.fillStyle = COLORS[shot.element];
+    ctx.beginPath(); ctx.arc(shot.x, shot.y, shot.radius, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+}
