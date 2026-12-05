@@ -250,3 +250,8 @@ function showToast(message) {
   clearTimeout(showToast.timeout);
   showToast.timeout = setTimeout(() => ui.toast.classList.remove("show"), 1100);
 }
+function showOverlay(title, text, eyebrow, buttonText) {
+  ui.overlayTitle.textContent = title; ui.overlayText.textContent = text;
+  ui.overlayEyebrow.textContent = eyebrow; ui.start.textContent = buttonText;
+  ui.overlay.classList.remove("hidden");
+}
