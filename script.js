@@ -153,3 +153,11 @@ function updateProjectiles(delta) {
   for (const shot of game.projectiles) { shot.x += shot.vx * delta; shot.y += shot.vy * delta; shot.life -= delta; }
   game.projectiles = game.projectiles.filter(shot => shot.life > 0 && shot.x > -20 && shot.x < WIDTH + 20 && shot.y > -20 && shot.y < HEIGHT + 20);
 }
+function updateEnemies(delta) {
+  for (const enemy of game.enemies) {
+    const angle = Math.atan2(player.y - enemy.y, player.x - enemy.x);
+    enemy.x += Math.cos(angle) * enemy.speed * delta;
+    enemy.y += Math.sin(angle) * enemy.speed * delta;
+    enemy.phase += delta * 3;
+  }
+}
