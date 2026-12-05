@@ -287,3 +287,17 @@ function update(delta) {
   if (game.health <= 0 || game.time <= 0) finishGame(false);
   updateHUD();
 }
+function gameLoop(timestamp) {
+  const delta = Math.min((timestamp - game.lastTime) / 1000 || 0, .04);
+  game.lastTime = timestamp; update(delta); render(); requestAnimationFrame(gameLoop);
+}
+function beginGame() {
+  game.score = 0; game.health = 100; game.finished = false;
+  startLevel(1); game.running = true; ui.overlay.classList.add("hidden");
+}
+function handleStart() {
+  if (game.level === 1 && game.defeated >= LEVEL_GOALS[0] && !game.running && !game.finished) {
+    startLevel(2); game.running = true; ui.overlay.classList.add("hidden"); return;
+  }
+  if (!game.running) beginGame();
+}
