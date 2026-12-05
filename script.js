@@ -55,3 +55,6 @@ function makeEnemy() {
   const element = ELEMENTS[Math.floor(random(0, ELEMENTS.length))];
   return { ...position, radius: random(13, 18), speed: random(52, 82) + game.level * 8, element, phase: random(0, 6.28) };
 }
+function spawnEnemy() {
+  if (game.enemies.length < (game.level === 1 ? 4 : 6)) game.enemies.push(makeEnemy());
+}
