@@ -112,6 +112,82 @@ function drawParticles() {
 
 
 
+function chooseElement(element) {
+  if (!ELEMENTS.includes(element)) return;
+  game.selected = element;
+  document.querySelectorAll(".element-button").forEach(button => {
+    button.classList.toggle("active", button.dataset.element === element);
+  });
+}
+
+function updatePlayer(delta) {
+  let dx = 0;
+  let dy = 0;
+  if (keys.has("w") || keys.has("arrowup")) dy -= 1;
+  if (keys.has("s") || keys.has("arrowdown")) dy += 1;
+  if (keys.has("a") || keys.has("arrowleft")) dx -= 1;
+  if (keys.has("d") || keys.has("arrowright")) dx += 1;
+  if (dx !== 0 || dy !== 0) {
+    const length = Math.hypot(dx, dy);
+    dx /= length;
+    dy /= length;
+    player.x = clamp(player.x + dx * player.speed * delta, player.radius, WIDTH - player.radius);
+    player.y = clamp(player.y + dy * player.speed * delta, player.radius, HEIGHT - player.radius);
+    player.facing = Math.atan2(dy, dx);
+  }
+  player.invulnerable = Math.max(0, player.invulnerable - delta);
+}
+
+function attack() {
+  if (!game.running || game.attackCooldown > 0) return;
+  let angle = player.facing;
+  if (game.enemies.length) {
+    let target = game.enemies[0];
+    let nearest = distance(player, target);
+    for (const enemy of game.enemies) {
+      const d = distance(player, enemy);
+      if (d < nearest) { nearest = d; target = enemy; }
+    }
+    angle = Math.atan2(target.y - player.y, target.x - player.x);
+    player.facing = angle;
+  }
+  const speed = 470;
+  game.projectiles.push({
+    x: player.x + Math.cos(angle) * (player.radius + 7),
+    y: player.y + Math.sin(angle) * (player.radius + 7),
+    vx: Math.cos(angle) * speed,
+    vy: Math.sin(angle) * speed,
+    radius: 7,
+    life: 1.5,
+    element: game.selected
+  });
+  game.attackCooldown = 0.28;
+}
+
+function drawHazards() {
+  for (const hazard of game.hazards) {
+    const pulse = Math.sin(hazard.pulse) * 5;
+    ctx.save();
+    ctx.fillStyle = "rgba(255, 174, 65, 0.12)";
+    ctx.strokeStyle = "rgba(255, 184, 77, 0.85)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(hazard.x, hazard.y, hazard.radius + pulse, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+
+function render() {
+  drawBackground();
+  drawHazards();
+  drawProjectiles();
+  drawEnemies();
+  drawPlayer();
+  drawParticles();
+}
+
 function updateProjectiles(delta) {
   for (const shot of game.projectiles) { shot.x += shot.vx * delta; shot.y += shot.vy * delta; shot.life -= delta; }
   game.projectiles = game.projectiles.filter(shot => shot.life > 0 && shot.x > -20 && shot.x < WIDTH + 20 && shot.y > -20 && shot.y < HEIGHT + 20);
