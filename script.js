@@ -58,3 +58,10 @@ function makeEnemy() {
 function spawnEnemy() {
   if (game.enemies.length < (game.level === 1 ? 4 : 6)) game.enemies.push(makeEnemy());
 }
+function burst(x, y, color, amount = 12) {
+  for (let i = 0; i < amount; i++) {
+    const angle = random(0, Math.PI * 2);
+    const speed = random(35, 170);
+    game.particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: random(.25, .65), maxLife: .65, color, size: random(2, 5) });
+  }
+}
