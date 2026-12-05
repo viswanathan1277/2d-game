@@ -255,3 +255,10 @@ function showOverlay(title, text, eyebrow, buttonText) {
   ui.overlayEyebrow.textContent = eyebrow; ui.start.textContent = buttonText;
   ui.overlay.classList.remove("hidden");
 }
+function startLevel(level) {
+  game.level = level; game.defeated = 0; game.enemies = []; game.projectiles = [];
+  game.hazards = []; game.spawnClock = 0; game.time = level === 1 ? 90 : 100;
+  resetPlayer();
+  showToast(level === 1 ? "Move, switch elements and attack!" : "Watch the glowing hazard zones!");
+  updateHUD();
+}
