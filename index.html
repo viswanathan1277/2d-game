@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Element Fighter</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><div><p class="eyebrow">ELEMENTAL ARENA</p><h1>Element Fighter</h1></div></div>
+      <div class="top-stats">
+        <div class="stat"><span>LEVEL</span><strong id="levelValue">01</strong></div>
+        <div class="stat"><span>SCORE</span><strong id="scoreValue">0000</strong></div>
+        <div class="stat"><span>TIME</span><strong id="timeValue">90</strong></div>
+      </div>
+    </header>
+    <section class="arena-wrap" aria-label="Game arena">
+      <canvas id="gameCanvas" width="960" height="540" aria-label="Element Fighter game area"></canvas>
+      <div class="arena-vignette"></div>
+      <div class="arena-label"><span class="live-dot"></span> LIVE ARENA</div>
+      <div class="level-banner" id="levelBanner">LEVEL 1 · ELEMENT TRAINING</div>
+      <div class="overlay" id="overlay">
+        <div class="overlay-card">
+          <p class="eyebrow" id="overlayEyebrow">YOUR ELEMENTS AWAIT</p>
+          <h2 id="overlayTitle">Become the Element Fighter</h2>
+          <p id="overlayText">Switch between fire, water and wind. Choose the right element, dodge incoming foes and protect the arena.</p>
+          <button class="primary-button" id="startButton">START GAME <span>→</span></button>
+        </div>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+    </section>
+    <section class="control-panel">
+      <div class="health-block"><div class="panel-heading"><span>FIGHTER ENERGY</span><strong id="healthValue">100%</strong></div><div class="health-track"><div id="healthBar"></div></div></div>
+      <div class="element-block"><div class="panel-heading"><span>SELECT ELEMENT</span><small>1 · 2 · 3</small></div>
+        <div class="element-buttons">
+          <button class="element-button fire active" data-element="fire"><span class="element-icon">♨</span><span>FIRE</span><kbd>1</kbd></button>
+          <button class="element-button water" data-element="water"><span class="element-icon">◈</span><span>WATER</span><kbd>2</kbd></button>
+          <button class="element-button wind" data-element="wind"><span class="element-icon">✧</span><span>WIND</span><kbd>3</kbd></button>
+        </div>
+      </div>
+      <div class="action-block"><button class="attack-button" id="attackButton"><span>✦</span> ATTACK <kbd>SPACE</kbd></button><button class="restart-button" id="restartButton" aria-label="Restart game">↻</button></div>
+    </section>
+    <footer class="help-row"><span><kbd>WASD</kbd> / <kbd>↑ ↓ ← →</kbd> MOVE</span><span><kbd>SPACE</kbd> ATTACK</span><span>Match your element to enemy shields for bonus damage</span></footer>
+  </main>
+</body>
+</html>
