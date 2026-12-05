@@ -297,19 +297,35 @@ function handleStart() {
   if (!game.running) beginGame();
 }
 function bindControls() {
+  // Use direct onclick handlers so the primary controls remain reliable
+  // even if another listener is interrupted by browser extensions.
+  ui.start.onclick = handleStart;
+  ui.attack.onclick = attack;
+  ui.restart.onclick = () => {
+    game.running = false;
+    game.finished = false;
+    beginGame();
+  };
+
+  document.querySelectorAll(".element-button").forEach(button => {
+    button.onclick = () => chooseElement(button.dataset.element);
+  });
+
+  // Listen at window level so movement works without clicking the canvas first.
   window.addEventListener("keydown", event => {
     const key = event.key.toLowerCase();
-    if (["arrowup","arrowdown","arrowleft","arrowright"," "].includes(key)) event.preventDefault();
+    if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(key)) {
+      event.preventDefault();
+    }
     keys.add(key);
     if (key === "1") chooseElement("fire");
     if (key === "2") chooseElement("water");
     if (key === "3") chooseElement("wind");
-    if (key === " ") attack();
+    if (key === " " || event.code === "Space") attack();
   });
+
   window.addEventListener("keyup", event => keys.delete(event.key.toLowerCase()));
-  document.querySelectorAll(".element-button").forEach(button => button.addEventListener("click", () => chooseElement(button.dataset.element)));
-  ui.attack.addEventListener("click", attack); ui.start.addEventListener("click", handleStart);
-  ui.restart.addEventListener("click", () => { game.running = false; game.finished = false; beginGame(); });
+  window.addEventListener("blur", () => keys.clear());
 }
 function addTouchControls() {
   let pointer = null;
@@ -335,4 +351,8 @@ function initGame() {
   resizeCanvas(); window.addEventListener("resize", resizeCanvas);
   bindControls(); addTouchControls(); updateHUD(); render(); requestAnimationFrame(gameLoop);
 }
-initGame();
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initGame, { once: true });
+} else {
+  initGame();
+}
