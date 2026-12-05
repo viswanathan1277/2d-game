@@ -184,3 +184,12 @@ function checkPlayerHits() {
     burst(player.x, player.y, "#ffb84d", 14); break;
   }
 }
+function updateHazards(delta) {
+  if (game.level !== 2) return;
+  game.hazardClock += delta;
+  if (game.hazards.length < 3 && game.hazardClock > 2.5) {
+    game.hazards.push({ x: random(100, WIDTH - 100), y: random(100, HEIGHT - 100), radius: random(35, 58), pulse: 0 });
+    game.hazardClock = 0;
+  }
+  for (const hazard of game.hazards) hazard.pulse += delta * 3;
+}
