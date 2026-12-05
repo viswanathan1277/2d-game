@@ -301,3 +301,18 @@ function handleStart() {
   }
   if (!game.running) beginGame();
 }
+function bindControls() {
+  window.addEventListener("keydown", event => {
+    const key = event.key.toLowerCase();
+    if (["arrowup","arrowdown","arrowleft","arrowright"," "].includes(key)) event.preventDefault();
+    keys.add(key);
+    if (key === "1") chooseElement("fire");
+    if (key === "2") chooseElement("water");
+    if (key === "3") chooseElement("wind");
+    if (key === " ") attack();
+  });
+  window.addEventListener("keyup", event => keys.delete(event.key.toLowerCase()));
+  document.querySelectorAll(".element-button").forEach(button => button.addEventListener("click", () => chooseElement(button.dataset.element)));
+  ui.attack.addEventListener("click", attack); ui.start.addEventListener("click", handleStart);
+  ui.restart.addEventListener("click", () => { game.running = false; game.finished = false; beginGame(); });
+}
