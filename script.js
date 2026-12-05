@@ -336,3 +336,8 @@ function addTouchControls() {
   const release = () => { pointer = null; ["w","a","s","d"].forEach(key => keys.delete(key)); };
   canvas.addEventListener("pointerup", release); canvas.addEventListener("pointercancel", release);
 }
+function initGame() {
+  resizeCanvas(); window.addEventListener("resize", resizeCanvas);
+  bindControls(); addTouchControls(); updateHUD(); render(); requestAnimationFrame(gameLoop);
+}
+initGame();
