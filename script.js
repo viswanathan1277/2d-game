@@ -262,3 +262,8 @@ function startLevel(level) {
   showToast(level === 1 ? "Move, switch elements and attack!" : "Watch the glowing hazard zones!");
   updateHUD();
 }
+function finishGame(won) {
+  game.running = false; game.finished = true;
+  if (won) showOverlay("Arena conquered!", "You mastered all three elements and cleared both levels. Final score: " + game.score, "VICTORY", "PLAY AGAIN");
+  else showOverlay("The arena got you", "Your energy ran out or time expired. Score: " + game.score + ". Try a different element strategy.", "TRY AGAIN", "RESTART");
+}
