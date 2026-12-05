@@ -65,52 +65,10 @@ function burst(x, y, color, amount = 12) {
     game.particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: random(.25, .65), maxLife: .65, color, size: random(2, 5) });
   }
 }
-function drawBackground() {
-  const gradient = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
-  gradient.addColorStop(0, "#14253a");
-  gradient.addColorStop(1, "#0b1727");
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, WIDTH, HEIGHT);
-  ctx.strokeStyle = "rgba(129,166,204,.09)";
-  ctx.lineWidth = 1;
-  for (let x = 0; x < WIDTH; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, HEIGHT); ctx.stroke(); }
-  for (let y = 0; y < HEIGHT; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(WIDTH, y); ctx.stroke(); }
-}
-function drawPlayer() {
-  ctx.save();
-  ctx.translate(player.x, player.y);
-  ctx.rotate(player.facing);
-  ctx.shadowBlur = 22;
-  ctx.shadowColor = COLORS[game.selected];
-  ctx.fillStyle = COLORS[game.selected];
-  ctx.beginPath(); ctx.arc(0, 0, player.radius, 0, Math.PI * 2); ctx.fill();
-  ctx.shadowBlur = 0;
-  ctx.fillStyle = "#102033";
-  ctx.beginPath(); ctx.arc(0, 0, 7, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = "#f5f8ff";
-  ctx.fillRect(7, -3, 10, 6);
-  ctx.restore();
-}
-function drawEnemies() {
-  for (const enemy of game.enemies) {
-    ctx.save();
-    ctx.shadowBlur = 16;
-    ctx.shadowColor = COLORS[enemy.element];
-    ctx.fillStyle = COLORS[enemy.element];
-    ctx.beginPath(); ctx.arc(enemy.x, enemy.y, enemy.radius, 0, Math.PI * 2); ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.strokeStyle = "#071321";
-    ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc(enemy.x, enemy.y, enemy.radius * .48, 0, Math.PI * 2); ctx.stroke();
-    ctx.restore();
-  }
-}
-function drawProjectiles() {
-  for (const shot of game.projectiles) {
-    ctx.save(); ctx.shadowBlur = 18; ctx.shadowColor = COLORS[shot.element]; ctx.fillStyle = COLORS[shot.element];
-    ctx.beginPath(); ctx.arc(shot.x, shot.y, shot.radius, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-  }
-}
+
+
+
+
 
 function drawBackground() {
   const gradient = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
@@ -149,50 +107,11 @@ function drawParticles() {
   }
   ctx.globalAlpha = 1;
 }
-function updateProjectiles(delta) {
-  for (const shot of game.projectiles) { shot.x += shot.vx * delta; shot.y += shot.vy * delta; shot.life -= delta; }
-  game.projectiles = game.projectiles.filter(shot => shot.life > 0 && shot.x > -20 && shot.x < WIDTH + 20 && shot.y > -20 && shot.y < HEIGHT + 20);
-}
-function updateEnemies(delta) {
-  for (const enemy of game.enemies) {
-    const angle = Math.atan2(player.y - enemy.y, player.x - enemy.x);
-    enemy.x += Math.cos(angle) * enemy.speed * delta;
-    enemy.y += Math.sin(angle) * enemy.speed * delta;
-    enemy.phase += delta * 3;
-  }
-}
-function resolveCombat() {
-  for (const shot of game.projectiles) for (const enemy of game.enemies) {
-    if (enemy.removed || distance(shot, enemy) > shot.radius + enemy.radius) continue;
-    enemy.removed = true; shot.life = 0;
-    const bonus = shot.element === enemy.element;
-    game.score += bonus ? 150 : 100; game.defeated++;
-    burst(enemy.x, enemy.y, COLORS[enemy.element], bonus ? 20 : 13);
-    if (bonus) showToast("ELEMENT MATCH! BONUS POINTS");
-    break;
-  }
-  game.enemies = game.enemies.filter(enemy => !enemy.removed);
-}
-function checkPlayerHits() {
-  if (player.invulnerable > 0) return;
-  for (const enemy of game.enemies) if (distance(player, enemy) < player.radius + enemy.radius) {
-    game.health = Math.max(0, game.health - 12); player.invulnerable = 1;
-    burst(player.x, player.y, "#ff6b62", 10); break;
-  }
-  if (game.level === 2) for (const hazard of game.hazards) if (distance(player, hazard) < player.radius + hazard.radius * .65) {
-    game.health = Math.max(0, game.health - 18); player.invulnerable = 1.2;
-    burst(player.x, player.y, "#ffb84d", 14); break;
-  }
-}
-function updateHazards(delta) {
-  if (game.level !== 2) return;
-  game.hazardClock += delta;
-  if (game.hazards.length < 3 && game.hazardClock > 2.5) {
-    game.hazards.push({ x: random(100, WIDTH - 100), y: random(100, HEIGHT - 100), radius: random(35, 58), pulse: 0 });
-    game.hazardClock = 0;
-  }
-  for (const hazard of game.hazards) hazard.pulse += delta * 3;
-}
+
+
+
+
+
 function updateProjectiles(delta) {
   for (const shot of game.projectiles) { shot.x += shot.vx * delta; shot.y += shot.vy * delta; shot.life -= delta; }
   game.projectiles = game.projectiles.filter(shot => shot.life > 0 && shot.x > -20 && shot.x < WIDTH + 20 && shot.y > -20 && shot.y < HEIGHT + 20);
