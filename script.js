@@ -34,3 +34,15 @@ const player = { x: WIDTH / 2, y: HEIGHT / 2, radius: 17, speed: 245, facing: 0,
 const random = (min, max) => Math.random() * (max - min) + min;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+function resizeCanvas() {
+  const ratio = WIDTH / HEIGHT;
+  const bounds = canvas.getBoundingClientRect();
+  canvas.style.height = Math.round(bounds.width / ratio) + "px";
+}
+
+function resetPlayer() {
+  player.x = WIDTH / 2;
+  player.y = HEIGHT / 2;
+  player.facing = 0;
+  player.invulnerable = 1;
+}
