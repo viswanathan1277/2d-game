@@ -30,3 +30,7 @@ const game = {
   particles: [], hazards: [], lastTime: 0, spawnClock: 0, attackCooldown: 0,
   hazardClock: 0, tutorialShown: false
 };
+const player = { x: WIDTH / 2, y: HEIGHT / 2, radius: 17, speed: 245, facing: 0, invulnerable: 0 };
+const random = (min, max) => Math.random() * (max - min) + min;
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
