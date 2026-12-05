@@ -1,37 +1,32 @@
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+const ui = {
+  level: document.getElementById("levelValue"),
+  score: document.getElementById("scoreValue"),
+  time: document.getElementById("timeValue"),
+  health: document.getElementById("healthValue"),
+  healthBar: document.getElementById("healthBar"),
+  banner: document.getElementById("levelBanner"),
+  overlay: document.getElementById("overlay"),
+  overlayTitle: document.getElementById("overlayTitle"),
+  overlayText: document.getElementById("overlayText"),
+  overlayEyebrow: document.getElementById("overlayEyebrow"),
+  start: document.getElementById("startButton"),
+  attack: document.getElementById("attackButton"),
+  restart: document.getElementById("restartButton"),
+  toast: document.getElementById("toast")
+};
 
-(()=>{'use strict';
-const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
-const colors={fire:'#ff654a',water:'#40c9ff',wind:'#a6ff5b'},elements=Object.keys(colors),rand=(a,b)=>a+Math.random()*(b-a);
-let game,keys={},last=0,raf=0,paused=false;
-function spawn(){const el=elements[Math.floor(Math.random()*3)];game.targets.push({x:rand(55,585),y:rand(55,230),el,phase:rand(0,6.28),speed:rand(.5,1.1)});}
-function reset(){game={level:1,score:0,time:90,lives:3,element:'fire',player:{x:320,y:280,cd:0,inv:0},targets:[],shots:[],particles:[],hazards:[],spawn:0,cleared:0,frame:0,done:false};spawn();hud();draw();}
-function hud(){$('level').textContent=String(game.level).padStart(2,'0')+' / 02';$('score').textContent=String(game.score).padStart(4,'0');$('time').textContent=Math.ceil(game.time);$('lives').textContent='♥ '.repeat(game.lives).trim()||'—';$('element').textContent=game.element.toUpperCase();document.querySelectorAll('.element').forEach(b=>b.classList.toggle('active',b.dataset.el===game.element));}
-function select(el){game.element=el;hud();}
-function shoot(){if(!game||game.done||paused||game.player.cd>0)return;let p=game.player,t=game.targets.slice().sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0],dx=t?t.x-p.x:0,dy=t?t.y-p.y:-1,d=Math.hypot(dx,dy)||1;game.shots.push({x:p.x,y:p.y,vx:dx/d*5.5,vy:dy/d*5.5,el:game.element,life:75});p.cd=16;}
-function burst(x,y,color,n=12){for(let i=0;i<n;i++){let a=rand(0,Math.PI*2),s=rand(.7,2.8);game.particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(15,30),color});}}
-function finish(win){game.done=true;cancelAnimationFrame(raf);$('panelTitle').textContent=win?'SYSTEM CLEARED!':'SIGNAL LOST';$('panelText').innerHTML=(win?'You mastered all three elements and cleared both arenas.':'The arena overwhelmed you. Switch elements, avoid hazards and try again.')+'<br><br><b>SCORE: '+game.score+'</b>';$('start').textContent='PLAY AGAIN';$('overlay').classList.remove('hidden');}
-function nextLevel(){game.level=2;game.time=90;game.cleared=0;game.targets=[];game.shots=[];game.hazards=[];spawn();spawn();paused=true;$('panelTitle').textContent='LEVEL 02 // CYBER ARENA';$('panelText').textContent='Hazard grid activated. Destroy eight cores and dodge the falling energy hazards and moving energy lane.';$('start').textContent='ENTER ARENA';$('overlay').classList.remove('hidden');}
-function hurt(){if(game.player.inv>0)return;game.lives--;game.player.inv=85;burst(game.player.x,game.player.y,'#ff3f9b',18);if(game.lives<=0)finish(false);}
-function update(dt){if(paused||game.done)return;let s=dt/16.67,p=game.player;game.frame+=s;game.time-=dt/1000;if(game.time<=0){game.time=0;finish(false);return;}
-let mx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),my=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);if(mx||my){let d=Math.hypot(mx,my);p.x+=mx/d*2.5*s;p.y+=my/d*2.5*s;}p.x=Math.max(22,Math.min(618,p.x));p.y=Math.max(28,Math.min(332,p.y));p.cd=Math.max(0,p.cd-s);p.inv=Math.max(0,p.inv-s);
-game.spawn-=s;if(game.spawn<=0&&game.targets.length<Math.min(4,game.level+2)&&game.cleared<(game.level===1?6:8)){spawn();game.spawn=game.level===1?100:70;}
-game.targets.forEach(t=>{t.phase+=.035*s;t.x+=Math.sin(t.phase)*t.speed*.35*s;t.y+=Math.cos(t.phase*.7)*.25*s;});game.shots.forEach(b=>{b.x+=b.vx*s;b.y+=b.vy*s;b.life-=s;});
-for(let i=game.shots.length-1;i>=0;i--){let b=game.shots[i],hit=game.targets.findIndex(t=>Math.hypot(t.x-b.x,t.y-b.y)<18);if(hit>=0){let t=game.targets[hit];if(t.el===b.el){burst(t.x,t.y,colors[t.el]);game.targets.splice(hit,1);game.cleared++;game.score+=100+(game.level===2?50:0);}else{burst(b.x,b.y,'#ff3f9b',5);game.score=Math.max(0,game.score-10);}game.shots.splice(i,1);}else if(b.life<=0||b.x<0||b.x>640||b.y<0||b.y>360)game.shots.splice(i,1);}
-if(game.level===2){if(game.frame%120<2)game.hazards.push({x:rand(60,580),y:-20,vy:2.2,life:220});game.hazards.forEach(h=>{h.y+=h.vy*s;h.life-=s;if(Math.abs(h.x-p.x)<20&&Math.abs(h.y-p.y)<24)hurt();});game.hazards=game.hazards.filter(h=>h.life>0&&h.y<390);if(Math.floor(game.frame/150)%2===1&&Math.abs(p.y-180)<7)hurt();}
-game.particles.forEach(q=>{q.x+=q.vx*s;q.y+=q.vy*s;q.life-=s;q.vx*=.98;q.vy*=.98;});game.particles=game.particles.filter(q=>q.life>0);
-if(game.cleared>=(game.level===1?6:8)){if(game.level===1){nextLevel();return;}finish(true);return;}hud();}
-function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h);}
-function draw(){ctx.clearRect(0,0,640,360);rect(0,0,640,360,'#090d20');ctx.strokeStyle='#182448';for(let x=0;x<=640;x+=32){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,360);ctx.stroke();}for(let y=0;y<=360;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(640,y);ctx.stroke();}ctx.strokeStyle='#23345e';ctx.strokeRect(12,12,616,336);
-if(game.level===2){let hy=180+Math.sin(game.frame*.025)*70;rect(18,hy-3,604,6,'#ff3f9b');game.hazards.forEach(h=>{rect(h.x-8,h.y,16,28,'#ff3f9b');rect(h.x-3,h.y+5,6,18,'#ffd2ec');});}
-game.targets.forEach(t=>{let c=colors[t.el];ctx.shadowColor=c;ctx.shadowBlur=12;rect(t.x-11,t.y-11,22,22,c);ctx.shadowBlur=0;rect(t.x-6,t.y-6,12,12,'#10172d');rect(t.x-3,t.y-3,6,6,c);});
-game.shots.forEach(b=>{ctx.shadowColor=colors[b.el];ctx.shadowBlur=10;rect(b.x-4,b.y-4,8,8,colors[b.el]);ctx.shadowBlur=0;});game.particles.forEach(q=>rect(q.x,q.y,3,3,q.color));
-let p=game.player;if(p.inv<=0||Math.floor(game.frame/5)%2===0){ctx.shadowColor='#35f4ff';ctx.shadowBlur=15;rect(p.x-9,p.y-12,18,24,'#35f4ff');ctx.shadowBlur=0;rect(p.x-5,p.y-7,10,5,'#10203e');rect(p.x-4,p.y+5,8,4,'#ff3f9b');rect(p.x-3,p.y-5,2,2,'#fff');rect(p.x+2,p.y-5,2,2,'#fff');}
-ctx.font='10px monospace';ctx.fillStyle='#8fa5d7';ctx.fillText(game.level===1?'TRAINING SIM // CORES '+game.cleared+'/6':'CYBER ARENA // CORES '+game.cleared+'/8',22,337);ctx.fillStyle='#35f4ff';ctx.fillText('ELEMENT: '+game.element.toUpperCase(),500,337);}
-function loop(now){let dt=Math.min(40,now-last);last=now;update(dt);draw();if(!game.done&&!paused)raf=requestAnimationFrame(loop);}
-function start(){reset();paused=false;$('overlay').classList.add('hidden');last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
-function togglePause(){if(!game||game.done)return;paused=!paused;if(paused){cancelAnimationFrame(raf);$('panelTitle').textContent='PAUSED';$('panelText').textContent='Take a breath, then return to the arena.';$('start').textContent='RESUME';$('overlay').classList.remove('hidden');}else{$('overlay').classList.add('hidden');last=performance.now();raf=requestAnimationFrame(loop);}}
-document.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true;if(!game)return;if(e.key==='1')select('fire');if(e.key==='2')select('water');if(e.key==='3')select('wind');if(e.code==='Space')shoot();if(e.key==='Escape')togglePause();});
-document.addEventListener('keyup',e=>keys[e.key]=false);canvas.addEventListener('pointerdown',shoot);document.querySelectorAll('.element').forEach(b=>b.addEventListener('click',()=>select(b.dataset.el)));
-$('start').addEventListener('click',()=>{if(game&&game.level===2&&paused){paused=false;$('overlay').classList.add('hidden');last=performance.now();raf=requestAnimationFrame(loop);}else start();});$('restart').addEventListener('click',()=>{$('overlay').classList.remove('hidden');$('panelTitle').textContent='RESTART RUN?';$('panelText').textContent='Start a fresh run from the Training Simulation.';$('start').textContent='RESTART GAME';});$('pause').addEventListener('click',togglePause);
-reset();
-})();
+const WIDTH = canvas.width;
+const HEIGHT = canvas.height;
+const ELEMENTS = ["fire", "water", "wind"];
+const COLORS = { fire: "#ff784f", water: "#4bbcff", wind: "#b8ed78" };
+const LEVEL_GOALS = [5, 8];
+const keys = new Set();
+
+const game = {
+  running: false, finished: false, level: 1, score: 0, health: 100,
+  time: 90, selected: "fire", defeated: 0, enemies: [], projectiles: [],
+  particles: [], hazards: [], lastTime: 0, spawnClock: 0, attackCooldown: 0,
+  hazardClock: 0, tutorialShown: false
+};
