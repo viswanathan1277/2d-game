@@ -46,3 +46,12 @@ function resetPlayer() {
   player.facing = 0;
   player.invulnerable = 1;
 }
+function makeEnemy() {
+  const side = Math.floor(random(0, 4));
+  const position = side === 0 ? { x: random(30, WIDTH - 30), y: -25 }
+    : side === 1 ? { x: WIDTH + 25, y: random(30, HEIGHT - 30) }
+    : side === 2 ? { x: random(30, WIDTH - 30), y: HEIGHT + 25 }
+    : { x: -25, y: random(30, HEIGHT - 30) };
+  const element = ELEMENTS[Math.floor(random(0, ELEMENTS.length))];
+  return { ...position, radius: random(13, 18), speed: random(52, 82) + game.level * 8, element, phase: random(0, 6.28) };
+}
